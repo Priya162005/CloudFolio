@@ -1,127 +1,200 @@
+☁️ CloudFolio – AWS Serverless Portfolio Website
 
-🌐 CloudFolio – Personal Portfolio Website
+A personal portfolio website hosted on Amazon S3, secured with Amazon CloudFront HTTPS, and integrated with a serverless contact form using AWS Lambda, API Gateway, and DynamoDB.
 
-📌 About the Project
+🌐 Live Website
 
-CloudFolio is a personal portfolio website developed as part of the SkillMe Cloud Internship Program.
+CloudFront HTTPS URL:
+https://d1lmxgo9xopzp4.cloudfront.net
 
-This website showcases my profile, technical skills, projects, education, and contact information.
+GitHub Repository:
+https://github.com/Priya162005/CloudFolio
 
-The website is hosted using Amazon Web Services (AWS) S3 Static Website Hosting and includes a serverless contact form backend.
+---
 
-🚀 Technologies Used
+👩‍💻 Developer
 
-- HTML5
-- CSS3
-- JavaScript
-- Python
-- Amazon Web Services (AWS)
+Name: Priyadharshini D
+Internship: SkillMe – Cloud Internship Program
+Domain: Cloud Computing
 
-✨ Features
+🎯 Project Objective
 
-- Modern and clean user interface
-- Responsive website design
-- Home section
-- About Me section
-- Technical Skills section
-- Projects section
-- Education section
-- Contact section
-- Serverless contact form integration
-- Contact message storage using DynamoDB
-- Input validation and error handling
+The objective of this project is to gain practical experience in cloud computing by developing and deploying a personal portfolio website using AWS services.
 
-☁️ AWS Services Used
+The project demonstrates static website hosting, serverless backend development, database integration, secure access management, HTTPS configuration, and automated deployment using GitHub Actions.
 
-- Amazon S3: Static website hosting
-- AWS Budgets: Monthly cost monitoring and email alerts
-- Amazon API Gateway: Receives contact form submissions through an HTTP API
-- AWS Lambda: Processes contact form data using Python
-- Amazon DynamoDB: Stores contact form messages
-- AWS IAM: Provides least-privilege permissions for Lambda
-- Amazon CloudWatch: Monitors Lambda execution logs
+🛠️ Technologies and AWS Services
 
-📬 Serverless Contact Form
+- Amazon S3: Static website hosting and storage.
+- Amazon CloudFront: Content delivery and HTTPS access.
+- Amazon API Gateway: HTTP API endpoint for the contact form.
+- AWS Lambda: Serverless backend processing.
+- Amazon DynamoDB: Stores contact form submissions.
+- AWS IAM: Access control and least-privilege permissions.
+- Amazon CloudWatch: Lambda execution monitoring and logs.
+- GitHub: Source code management.
+- GitHub Actions: Automated website deployment.
+- HTML, CSS and JavaScript: Frontend development.
+- Python: Lambda backend development.
 
-The contact form is connected to AWS Lambda through Amazon API Gateway.
+---
 
-🔄 Data Flow
+📅 Project Implementation – Four Weeks
 
-1. User submits the contact form on the portfolio website.
-2. API Gateway receives the POST request.
-3. AWS Lambda processes and validates the submitted data.
-4. Valid messages are stored in the DynamoDB table named "contact-messages".
-5. Lambda returns a success or error response to the website.
+Week 1 – Static Website Hosting with Amazon S3
 
-🗄️ DynamoDB Integration
+- Created an Amazon S3 bucket.
+- Configured static website hosting.
+- Uploaded the portfolio website files.
+- Configured the website's index document.
+- Enabled website access.
+- Created an AWS monthly budget alert.
+- Published the project source code on GitHub.
 
-Each contact message is stored with the following attributes:
+Week 2 – Contact Form API with Lambda and API Gateway
 
-- "id" – Unique message ID
-- "name" – Sender's name
-- "email" – Sender's email address
-- "message" – Contact message
-- "createdAt" – Message submission timestamp
+- Created an AWS Lambda function.
+- Created an API Gateway HTTP API.
+- Configured the "POST /contact" route.
+- Connected API Gateway with Lambda.
+- Configured CORS.
+- Integrated the contact form with the backend.
+- Tested the API and verified successful responses.
 
-🔐 IAM Least-Privilege Access
+Week 3 – DynamoDB Integration and IAM Security
 
-Configured an IAM policy that allows the Lambda execution role to perform only the "dynamodb:PutItem" action on the "contact-messages" table.
+- Created a DynamoDB table named "contact-messages".
+- Configured Lambda to store contact form submissions.
+- Added unique IDs and timestamps to submitted messages.
+- Implemented input validation.
+- Added email format validation.
+- Configured error handling.
+- Created an IAM least-privilege policy.
+- Tested successful and invalid requests.
+- Monitored Lambda execution using CloudWatch.
 
-🧪 Validation and Error Handling
+Week 4 – HTTPS, CloudFront and Automated Deployment
 
-- All fields are required.
-- Email format is validated.
-- Messages longer than 1000 characters are rejected.
-- Invalid input returns HTTP 400.
-- Database or request failures return a friendly HTTP 500 response.
+- Created an Amazon CloudFront distribution.
+- Connected CloudFront to the S3 bucket using Origin Access Control.
+- Configured the default root object as "index.html".
+- Enabled HTTPS access through the CloudFront domain.
+- Updated API Gateway CORS to allow the CloudFront website origin.
+- Tested the contact form through the HTTPS website.
+- Created a restricted IAM deployment user.
+- Configured GitHub repository Actions secrets.
+- Created a GitHub Actions workflow.
+- Automated S3 synchronization and CloudFront cache invalidation.
+- Verified successful deployment through GitHub Actions.
 
-✅ Testing Results
+---
 
-- Valid submission – HTTP 200
-- Invalid email – HTTP 400
-- Empty required fields – HTTP 400
-- Database permission failure – HTTP 500
+🏗️ AWS Architecture
 
-🔗 Live Website
+flowchart TD
+    A[User / Browser] --> B[Amazon CloudFront - HTTPS]
+    B --> C[Amazon S3 - Static Website]
 
-🌍 "Visit My Portfolio" (http://priya-static-website-2026-81800.s3-website.eu-north-1.amazonaws.com/)
+    A --> D[Amazon API Gateway - HTTP API]
+    D --> E[AWS Lambda]
+    E --> F[Amazon DynamoDB]
+
+    G[GitHub Repository] --> H[GitHub Actions]
+    H --> C
+    H --> B
+
+Architecture Explanation
+
+1. Users access the portfolio through Amazon CloudFront using HTTPS.
+2. CloudFront delivers the static website content stored in Amazon S3.
+3. The contact form sends requests to Amazon API Gateway.
+4. API Gateway invokes the AWS Lambda function.
+5. Lambda validates the submitted information and stores valid messages in DynamoDB.
+6. GitHub Actions automatically deploys website updates to S3 and invalidates the CloudFront cache whenever changes are pushed to the "main" branch.
+
+---
 
 📂 Project Structure
 
 CloudFolio/
 │
 ├── index.html
-└── README.md
+├── README.md
+│
+└── .github/
+    └── workflows/
+        └── deploy.yml
 
-👩‍💻 Developer
+🚀 Automated Deployment
 
-Priyadharshini D
+GitHub Actions is configured to deploy the website automatically.
 
-🎓 Internship Program
+Deployment process:
 
-SkillMe – Cloud Internship Program
+1. Make changes to the project files.
+2. Commit and push the changes to the "main" branch.
+3. GitHub Actions starts the deployment workflow.
+4. AWS credentials are configured using GitHub repository secrets.
+5. Website files are synchronized with the S3 bucket.
+6. CloudFront cache invalidation is performed.
+7. Updated content becomes available through the HTTPS website.
 
-Domain: Cloud Computing
+Required GitHub Actions secrets:
 
-🎯 Project Objective
+- "AWS_ACCESS_KEY_ID"
+- "AWS_SECRET_ACCESS_KEY"
+- "AWS_REGION"
+- "S3_BUCKET"
+- "CLOUDFRONT_DISTRIBUTION_ID"
 
-The objective of this project is to understand cloud computing fundamentals and gain practical experience in building and deploying a personal portfolio website using AWS services and serverless architecture.
+Sensitive credentials are stored in GitHub Actions secrets and are not included in the source code.
+
+🔐 Security and Access Management
+
+- Configured IAM permissions following the least-privilege principle.
+- Used a restricted IAM deployment user for automated deployment.
+- Used CloudFront Origin Access Control for S3 access.
+- Enabled HTTPS through CloudFront.
+- Configured API Gateway CORS.
+- Kept AWS credentials out of the GitHub repository.
 
 📚 Learning Outcomes
 
-- Understanding AWS S3 static website hosting
-- Creating and configuring an S3 bucket
-- Hosting a static website
-- Configuring public read access
-- Setting up AWS Budget alerts
-- Building a serverless backend using AWS Lambda
-- Creating an HTTP API using API Gateway
-- Storing contact messages in DynamoDB
-- Implementing IAM least-privilege access
-- Validating user input and handling errors
-- Monitoring Lambda execution using CloudWatch
-- Managing project files using GitHub
+- Understanding cloud computing fundamentals.
+- Hosting static websites using Amazon S3.
+- Configuring Amazon CloudFront and HTTPS.
+- Developing serverless applications using AWS Lambda.
+- Creating HTTP APIs using API Gateway.
+- Integrating DynamoDB with Lambda.
+- Implementing IAM least-privilege permissions.
+- Validating user input and handling errors.
+- Monitoring applications using CloudWatch.
+- Automating deployments using GitHub Actions.
+- Managing source code using GitHub.
+
+🧹 Cleanup and Resource Management
+
+After completing the internship and when the resources are no longer required, carefully clean up the AWS resources to avoid unexpected charges.
+
+Resources to review and delete when safe:
+
+- CloudFront distribution.
+- API Gateway HTTP API.
+- AWS Lambda function.
+- DynamoDB table.
+- Amazon S3 bucket and objects.
+- IAM deployment user and access keys.
+- Related IAM policies and roles, if no longer needed.
+
+Check AWS Billing and Cost Management after cleanup.
+
+Note: Do not delete active project resources before completing the internship requirements and submission.
 
 ---
 
-⭐ Thank you for visiting my CloudFolio project!
+⭐ Acknowledgement
+
+This project was developed as part of the SkillMe Cloud Internship Program to gain hands-on experience with Amazon Web Services and serverless cloud architecture.
+
+Thank you for visiting my CloudFolio project! ☁️
